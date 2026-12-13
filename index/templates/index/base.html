@@ -20,7 +20,13 @@
         .btn-primary-custom:hover { opacity: 0.92; color: #fff; }
         .btn-accent { background-color: var(--accent); border-color: var(--accent); color: #0F172A; font-weight: 700; }
         .text-primary-custom { color: var(--primary) !important; }
-        .bg-primary-custom { background-color: var(--primary) !important; }
+        /* Makes soft-tinted boxes (bg-opacity-10) transparent orange across the entire site */
+.bg-primary-custom {
+    background-color: var(--primary) !important;
+}
+.bg-primary-custom.bg-opacity-10 {
+    background-color: color-mix(in srgb, var(--accent) 15%, transparent) !important;
+}
         .navbar { backdrop-filter: blur(10px); background: rgba(255,255,255,0.95); }
         .card-modern { border: 1px solid #E2E8F0; border-radius: 1rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .card-modern:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1); }
