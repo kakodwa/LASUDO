@@ -1,0 +1,89 @@
+{% extends "index/base.html" %}
+{% block title %}Careers & Vacancies | {{ org.name|default:"LASUDO" }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 border-bottom" style="background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);">
+    <div class="container py-lg-3">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb small mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-decoration-none text-primary-custom fw-semibold">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Careers</li>
+            </ol>
+        </nav>
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge bg-primary-custom bg-opacity-10 text-primary-custom px-3 py-2 rounded-pill mb-3 fw-semibold">
+                    Work With Us
+                </span>
+                <h1 class="display-5 fw-bold mb-3">Careers & Open Vacancies</h1>
+                <p class="lead text-muted mb-0">
+                    Join a dedicated team creating sustainable community impact across Malawi. Explore current job openings below.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'volunteer' %}" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+                    Looking to Volunteer?
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vacancies List -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="row g-4">
+            {% for job in vacancies %}
+            <div class="col-12">
+                <div class="card card-modern p-4">
+                    <div class="row align-items-center g-3">
+                        <div class="col-lg-8">
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <span class="badge bg-primary-custom bg-opacity-10 text-primary-custom px-3 py-1 rounded-pill fw-semibold">
+                                    {{ job.department }}
+                                </span>
+                                <span class="badge bg-light text-dark border px-3 py-1 rounded-pill">
+                                    <i class="bi bi-briefcase me-1"></i>{{ job.job_type }}
+                                </span>
+                                <span class="badge bg-light text-dark border px-3 py-1 rounded-pill">
+                                    <i class="bi bi-geo-alt me-1"></i>{{ job.location }}
+                                </span>
+                            </div>
+                            <h4 class="fw-bold mb-2">
+                                <a href="{% url 'vacancy_detail' job.slug %}" class="text-decoration-none text-dark">
+                                    {{ job.title }}
+                                </a>
+                            </h4>
+                            <p class="text-muted small mb-2">{{ job.summary }}</p>
+                            <small class="text-danger fw-semibold">
+                                <i class="bi bi-clock me-1"></i>Closing Date: {{ job.deadline|date:"F d, Y" }}
+                            </small>
+                        </div>
+                        <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
+                            {% if job.attachment %}
+                                <a href="{{ job.attachment.url }}" target="_blank" class="btn btn-outline-secondary rounded-pill px-3">
+                                    <i class="bi bi-file-earmark-pdf me-1"></i>TOR / PDF
+                                </a>
+                            {% endif %}
+                            <a href="{% url 'vacancy_detail' job.slug %}" class="btn btn-primary-custom rounded-pill px-4">
+                                View & Apply
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="card card-modern p-5 text-center bg-light">
+                    <i class="bi bi-briefcase fs-1 text-primary-custom mb-3"></i>
+                    <h4 class="fw-bold">No Open Vacancies Right Now</h4>
+                    <p class="text-muted mb-3">We do not have any advertised positions at the moment, but we welcome passionate volunteers year-round.</p>
+                    <a href="{% url 'volunteer' %}" class="btn btn-primary-custom rounded-pill px-4 mx-auto">Apply as a Volunteer</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "index/base.html" %}
+{% block title %}Volunteer | {{ org.name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-modern p-4 p-md-5">
+                <h2 class="fw-bold mb-2">Become a Volunteer</h2>
+                <p class="text-muted mb-4">Lend your skills and time to make a direct difference in our programs.</p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" name="full_name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            <input type="text" name="phone" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Area of Interest</label>
+                            <select name="area_of_interest" class="form-select">
+                                <option>Community Outreach</option>
+                                <option>Education & Mentorship</option>
+                                <option>Healthcare Support</option>
+                                <option>Fundraising & Events</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Availability</label>
+                            <input type="text" name="availability" class="form-control" placeholder="e.g., Weekends, 5 hours/week" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Why do you want to join?</label>
+                            <textarea name="message" rows="4" class="form-control"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill px-5">Submit Application</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

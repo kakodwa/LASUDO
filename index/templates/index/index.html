@@ -1,0 +1,113 @@
+{% extends "index/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge bg-primary-custom bg-opacity-10 text-primary-custom px-3 py-2 rounded-pill mb-3 fw-semibold">
+                    {{ org.tagline|default:"Empowering Communities, Changing Lives" }}
+                </span>
+                <h1 class="display-4 fw-bold mb-3">
+                    {{ org.name|default:"Building Stronger, Self-Sustaining Communities." }}
+                </h1>
+                <p class="lead text-muted mb-4">
+                    {{ org.mission_statement|default:"Join us in delivering sustainable community development, education, and humanitarian relief to those who need it most." }}
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'donate' %}" class="btn btn-primary-custom btn-lg rounded-pill px-4">Support Our Work</a>
+                    <a href="{% url 'volunteer' %}" class="btn btn-outline-dark btn-lg rounded-pill px-4">Join as Volunteer</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'imG/home.png' %}" alt="{{ org.name|default:'Community Impact' }}" class="img-fluid rounded-4 shadow-lg">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Impact Counter Strip -->
+{% if metrics %}
+<section class="py-5 bg-primary-custom text-white">
+    <div class="container">
+        <div class="row text-center g-4">
+            {% for metric in metrics %}
+            <div class="col-6 col-md-3">
+                <i class="bi {{ metric.icon_class }} fs-2 mb-2 d-block"></i>
+                <h2 class="fw-bold mb-0">{{ metric.value }}</h2>
+                <p class="small opacity-75 mb-0">{{ metric.label }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Programs (What We Do) -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h6 class="text-primary-custom fw-bold text-uppercase mb-1">Our Initiatives</h6>
+                <h2 class="fw-bold mb-0">What We Do</h2>
+            </div>
+            <a href="{% url 'what_we_do' %}" class="btn btn-outline-secondary rounded-pill btn-sm px-3">View All Programs</a>
+        </div>
+        <div class="row g-4">
+            {% for cause in causes %}
+            <div class="col-md-4">
+                <div class="card card-modern h-100 overflow-hidden">
+                    {% if cause.image %}
+                        <img src="{{ cause.image.url }}" class="card-img-top" alt="{{ cause.title }}" style="height: 220px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'images/causes-01-372x396.jpg' %}" class="card-img-top" alt="{{ cause.title }}" style="height: 220px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column p-4">
+                        <span class="badge bg-light text-dark border align-self-start mb-2">{{ cause.category }}</span>
+                        <h5 class="card-title fw-bold">
+                            <a href="{% url 'what_we_do_detail' cause.slug %}" class="text-decoration-none text-dark">
+                                {{ cause.title }}
+                            </a>
+                        </h5>
+                        <p class="card-text text-muted small flex-grow-1">{{ cause.summary }}</p>
+                        <div class="mt-3 pt-3 border-top">
+                            <a href="{% url 'what_we_do_detail' cause.slug %}" class="btn btn-primary-custom w-100 rounded-pill">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Generic Starter Cards (Shown only before an NGO adds Programs in /admin) -->
+            <div class="col-md-4">
+                <div class="card card-modern h-100 p-4 bg-light">
+                    <span class="badge bg-white text-primary-custom border align-self-start mb-3">Community Health</span>
+                    <h5 class="fw-bold">Health & Wellbeing</h5>
+                    <p class="text-muted small flex-grow-1">Expanding access to preventive healthcare, mental wellbeing awareness, and community support.</p>
+                    <a href="{% url 'what_we_do' %}" class="btn btn-primary-custom rounded-pill w-100 mt-3">Learn More</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-modern h-100 p-4 bg-light">
+                    <span class="badge bg-white text-primary-custom border align-self-start mb-3">Education & Youth</span>
+                    <h5 class="fw-bold">Education & Empowerment</h5>
+                    <p class="text-muted small flex-grow-1">Equipping children, youth, and women with education, vocational training, and sustainable livelihoods.</p>
+                    <a href="{% url 'what_we_do' %}" class="btn btn-primary-custom rounded-pill w-100 mt-3">Learn More</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-modern h-100 p-4 bg-light">
+                    <span class="badge bg-white text-primary-custom border align-self-start mb-3">Sustainability</span>
+                    <h5 class="fw-bold">Environment & Resilience</h5>
+                    <p class="text-muted small flex-grow-1">Supporting climate-smart agriculture, reforestation, and resilient local infrastructure.</p>
+                    <a href="{% url 'what_we_do' %}" class="btn btn-primary-custom rounded-pill w-100 mt-3">Learn More</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "index/base.html" %}
+{% block title %}Donation Status | {{ org.name|default:"LASUDO" }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card card-modern p-4 p-md-5 text-center">
+                {% if donation.status == "completed" %}
+                    <div class="text-success mb-3"><i class="bi bi-check-circle-fill" style="font-size: 3.5rem;"></i></div>
+                    <h2 class="fw-bold mb-2">Thank You, {{ donation.donor_name }}!</h2>
+                    <p class="text-muted mb-4">Your donation of <strong>{{ donation.currency }} {{ donation.amount }}</strong> has been confirmed.</p>
+                {% elif donation.status == "pending" %}
+                    <div class="text-warning mb-3"><i class="bi bi-hourglass-split" style="font-size: 3.5rem;"></i></div>
+                    <h2 class="fw-bold mb-2">Awaiting Confirmation</h2>
+                    <p class="text-muted mb-4">
+                        Please approve the payment prompt on <strong>{{ donation.phone_number }}</strong>, then click the button below to verify.
+                    </p>
+                    <a href="{% url 'donation_verify' donation.payment_reference %}" class="btn btn-primary-custom btn-lg rounded-pill px-4 mb-3">
+                        <i class="bi bi-arrow-clockwise me-1"></i> I Have Approved — Verify Payment
+                    </a>
+                {% else %}
+                    <div class="text-danger mb-3"><i class="bi bi-x-circle-fill" style="font-size: 3.5rem;"></i></div>
+                    <h2 class="fw-bold mb-2">Payment Not Completed</h2>
+                    <p class="text-muted mb-4">The transaction could not be completed. No funds were deducted.</p>
+                    <a href="{% url 'donate' %}" class="btn btn-primary-custom rounded-pill px-4 mb-3">Try Again</a>
+                {% endif %}
+
+                <div class="bg-light rounded-3 p-3 small text-muted mt-2">
+                    Reference: <strong>{{ donation.payment_reference }}</strong>
+                </div>
+                <div class="mt-4">
+                    <a href="{% url 'home' %}" class="text-decoration-none text-primary-custom fw-semibold">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
