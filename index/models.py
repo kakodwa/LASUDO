@@ -10,8 +10,11 @@ class OrganizationConfig(models.Model):
     """Singleton configuration to rebrand the entire site for any NGO."""
     name = models.CharField(max_length=150, default="Hope Foundation")
     tagline = models.CharField(max_length=255, default="Empowering Communities, Changing Lives")
+    who_we_are = models.TextField(blank=True, help_text="Main 'Who We Are' narrative shown on About & Home pages")
     mission_statement = models.TextField()
     vision_statement = models.TextField(blank=True)
+    target_communities = models.TextField(blank=True, help_text="People and communities we serve")
+    geographic_focus = models.TextField(blank=True, help_text="Geographic areas and expansion criteria")
     logo = models.ImageField(upload_to="branding/", blank=True, null=True)
     primary_color = models.CharField(max_length=7, default="#0F766E", help_text="Hex code e.g. #0F766E")
     accent_color = models.CharField(max_length=7, default="#F59E0B", help_text="Hex code e.g. #F59E0B")
@@ -28,11 +31,38 @@ class OrganizationConfig(models.Model):
         verbose_name_plural = "Organization Configuration"
 
     def save(self, *args, **kwargs):
-        self.pk = 1  # Ensures there is always only one active configuration
+        self.pk = 1
         super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name
+
+
+class CoreValue(models.Model):
+    title = models.CharField(max_length=120)
+    description = models.TextField()
+    icon_class = models.CharField(max_length=50, default="bi-check-circle-fill", help_text="Bootstrap icon class e.g. bi-shield-check")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
+
+
+class WorkPrinciple(models.Model):
+    title = models.CharField(max_length=120)
+    description = models.TextField()
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name = "How We Work Principle"
+        verbose_name_plural = "How We Work Principles"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
 
 class ImpactMetric(models.Model):
     label = models.CharField(max_length=100, help_text="e.g., Clean Water Wells Built")

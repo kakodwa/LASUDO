@@ -41,8 +41,9 @@
                     <img src="{{ org.logo.url }}" alt="{{ org.name }}" height="40">
                 {% else %}
                     <span class="badge bg-primary-custom p-2 rounded-3"><i class="bi bi-globe2"></i></span>
+                    <span>{{ org.name|default:"Hope Foundation" }}</span>
                 {% endif %}
-                <span>{{ org.name|default:"Hope Foundation" }}</span>
+               
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
                 <span class="navbar-toggler-icon"></span>

@@ -1,7 +1,7 @@
 {% extends "index/base.html" %}
 {% load static %}
 
-{% block title %}About Us | {{ org.name|default:"LASUDO" }}{% endblock %}
+{% block title %}About Us | {{ org.name|default:"Organization" }}{% endblock %}
 
 {% block content %}
 <!-- Page Header -->
@@ -14,85 +14,68 @@
             </ol>
         </nav>
         <div class="row align-items-center g-4">
-            <div class="col-lg-8">
+            <div class="col-lg-9">
                 <span class="badge bg-primary-custom bg-opacity-10 text-primary-custom px-3 py-2 rounded-pill mb-3 fw-semibold">
                     Who We Are
                 </span>
-                <h1 class="display-5 fw-bold mb-3">About {{ org.name|default:"LASUDO" }}</h1>
+                <h1 class="display-5 fw-bold mb-3">{{ org.name|default:"About Our Organization" }}</h1>
                 <p class="lead text-muted mb-0">
-                    {{ org.tagline|default:"Ladders for Sustainable Development Organisation — Empowering communities in Balaka District since 2023." }}
+                    {{ org.tagline|default:"Building pathways to dignity, inclusion and sustainable livelihoods." }}
                 </p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Our Story -->
+<!-- Who We Are -->
 <section class="py-5">
     <div class="container py-3">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
-                <img src="{% static 'img/about.png' %}" alt="About {{ org.name|default:'LASUDO' }}" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit: cover;">
+                <img src="{% static 'img/about.png' %}" alt="{{ org.name }}" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit: cover;">
             </div>
             <div class="col-lg-6">
-                <h6 class="text-primary-custom fw-bold text-uppercase mb-2">Our Story</h6>
-                <h2 class="fw-bold mb-3">Ladders for Sustainable Development Organisation</h2>
-                <p class="text-muted">
-                    Founded in January 2023 and based in Balaka District in the Southern Region of Malawi, Ladders for Sustainable Development Organization (LASUDO) is dedicated to uplifting the elderly, orphans, and youths.
-                </p>
-                <p class="text-muted">
-                    Through community-driven initiatives—such as clothing drives for vulnerable families and youth mental health awareness talks led by trained specialists—we foster local participation and mutual support.
-                </p>
-                <p class="text-muted mb-4">
-                    We prioritize cost-effective, high-impact programming powered by dedicated local and international volunteers working directly within the communities we serve.
-                </p>
+                <h6 class="text-primary-custom fw-bold text-uppercase mb-2">Who We Are</h6>
+                <h2 class="fw-bold mb-3">Community-Rooted, Accountable Action</h2>
+                <div class="text-muted lh-lg mb-4">
+                    {% if org.who_we_are %}
+                        {{ org.who_we_are|linebreaks }}
+                    {% else %}
+                        <p>{{ org.mission_statement }}</p>
+                    {% endif %}
+                </div>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="{% url 'what_we_do' %}" class="btn btn-primary-custom rounded-pill px-4">Explore Our Programs</a>
-                    <a href="{% url 'volunteer' %}" class="btn btn-outline-dark rounded-pill px-4">Join Our Team</a>
+                    <a href="{% url 'what_we_do' %}" class="btn btn-primary-custom rounded-pill px-4">Explore What We Do</a>
+                    <a href="{% url 'volunteer' %}" class="btn btn-outline-dark rounded-pill px-4">Partner & Volunteer</a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Vision, Mission & Goal -->
+<!-- Vision & Mission -->
 <section class="py-5 bg-light border-top border-bottom">
     <div class="container py-3">
-        <div class="text-center mb-5">
-            <h6 class="text-primary-custom fw-bold text-uppercase mb-1">Our Foundation</h6>
-            <h2 class="fw-bold">Vision, Mission & Core Goal</h2>
-        </div>
         <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card card-modern h-100 p-4 bg-white">
+            <div class="col-md-6">
+                <div class="card card-modern h-100 p-4 p-md-5 bg-white">
                     <div class="rounded-3 bg-primary-custom bg-opacity-10 text-primary-custom d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
                         <i class="bi bi-eye-fill fs-4"></i>
                     </div>
-                    <h4 class="fw-bold mb-2">Our Vision</h4>
-                    <p class="text-muted small mb-0">
-                        {{ org.vision_statement|default:"To see vulnerable people within TA Nsamala living in healthy conditions with reliable access to basic needs." }}
+                    <h3 class="fw-bold mb-3">Our Vision</h3>
+                    <p class="text-muted mb-0 lh-lg">
+                        {{ org.vision_statement|default:"A just, inclusive and resilient society in which every person has the opportunity, skills and support to live with dignity." }}
                     </p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card card-modern h-100 p-4 bg-white">
+            <div class="col-md-6">
+                <div class="card card-modern h-100 p-4 p-md-5 bg-white">
                     <div class="rounded-3 bg-primary-custom bg-opacity-10 text-primary-custom d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
                         <i class="bi bi-compass-fill fs-4"></i>
                     </div>
-                    <h4 class="fw-bold mb-2">Our Mission</h4>
-                    <p class="text-muted small mb-0">
-                        {{ org.mission_statement|default:"To improve and upgrade the lives of vulnerable groups through sustainable, community-led local initiatives." }}
-                    </p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card card-modern h-100 p-4 bg-white">
-                    <div class="rounded-3 bg-primary-custom bg-opacity-10 text-primary-custom d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
-                        <i class="bi bi-bullseye fs-4"></i>
-                    </div>
-                    <h4 class="fw-bold mb-2">Our Goal</h4>
-                    <p class="text-muted small mb-0">
-                        To create lasting impact by delivering cost-effective, culturally competent capacity-building programs across TA Nsamala—supporting orphans, widows, youths, the elderly, persons with disabilities, and children.
+                    <h3 class="fw-bold mb-3">Our Mission</h3>
+                    <p class="text-muted mb-0 lh-lg">
+                        {{ org.mission_statement }}
                     </p>
                 </div>
             </div>
@@ -100,15 +83,44 @@
     </div>
 </section>
 
-<!-- Impact Metrics (If configured in /admin) -->
+<!-- Core Values -->
+{% if core_values %}
+<section class="py-5">
+    <div class="container py-3">
+        <div class="text-center mb-5">
+            <h6 class="text-primary-custom fw-bold text-uppercase mb-1">What Guides Us</h6>
+            <h2 class="fw-bold">Our Core Values</h2>
+        </div>
+        <div class="row g-4">
+            {% for value in core_values %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-modern h-100 p-4">
+                    <div class="rounded-3 bg-primary-custom bg-opacity-10 text-primary-custom d-inline-flex align-items-center justify-content-center mb-3" style="width: 46px; height: 46px;">
+                        <i class="bi {{ value.icon_class }} fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">{{ value.title }}</h5>
+                    <p class="text-muted small mb-0">{{ value.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Community Contribution & Reported Results -->
 {% if metrics %}
 <section class="py-5 bg-primary-custom text-white">
-    <div class="container">
+    <div class="container py-2">
+        <div class="text-center mb-4">
+            <h6 class="text-uppercase fw-bold opacity-75 mb-1">Community Contribution</h6>
+            <h2 class="fw-bold">Reported Results & Impact</h2>
+        </div>
         <div class="row text-center g-4">
             {% for metric in metrics %}
             <div class="col-6 col-md-3">
                 <i class="bi {{ metric.icon_class }} fs-2 mb-2 d-block"></i>
-                <h2 class="fw-bold mb-0">{{ metric.value }}</h2>
+                <h2 class="fw-bold mb-1">{{ metric.value }}</h2>
                 <p class="small opacity-75 mb-0">{{ metric.label }}</p>
             </div>
             {% endfor %}
@@ -117,8 +129,70 @@
 </section>
 {% endif %}
 
-<!-- Leadership & Team -->
+<!-- People We Serve & Geographic Focus -->
+{% if org.target_communities or org.geographic_focus %}
+<section class="py-5 bg-light border-bottom">
+    <div class="container py-3">
+        <div class="row g-4">
+            {% if org.target_communities %}
+            <div class="col-lg-6">
+                <div class="card card-modern h-100 p-4 p-md-5 bg-white">
+                    <div class="rounded-3 bg-primary-custom bg-opacity-10 text-primary-custom d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-people-fill fs-4"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">People & Communities We Serve</h4>
+                    <div class="text-muted small lh-lg mb-0">{{ org.target_communities|linebreaks }}</div>
+                </div>
+            </div>
+            {% endif %}
+            {% if org.geographic_focus %}
+            <div class="col-lg-6">
+                <div class="card card-modern h-100 p-4 p-md-5 bg-white">
+                    <div class="rounded-3 bg-primary-custom bg-opacity-10 text-primary-custom d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-geo-alt-fill fs-4"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Geographic Focus</h4>
+                    <div class="text-muted small lh-lg mb-0">{{ org.geographic_focus|linebreaks }}</div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- How We Work -->
+{% if work_principles %}
 <section class="py-5">
+    <div class="container py-3">
+        <div class="text-center mb-5">
+            <h6 class="text-primary-custom fw-bold text-uppercase mb-1">Our Approach</h6>
+            <h2 class="fw-bold">How We Work</h2>
+        </div>
+        <div class="row g-3">
+            {% for item in work_principles %}
+            <div class="col-md-6">
+                <div class="card card-modern p-4 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="badge bg-primary-custom bg-opacity-10 text-primary-custom rounded-circle p-2 mt-1">
+                            <i class="bi bi-check2-circle fs-5"></i>
+                        </span>
+                        <div>
+                            <h5 class="fw-bold mb-1">{{ item.title }}</h5>
+                            <p class="text-muted small mb-0">{{ item.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Leadership & Team -->
+{% if team %}
+<section class="py-5 bg-light border-top">
     <div class="container py-3">
         <div class="text-center mb-5">
             <h6 class="text-primary-custom fw-bold text-uppercase mb-1">Leadership</h6>
@@ -127,7 +201,7 @@
         <div class="row g-4 justify-content-center">
             {% for member in team %}
             <div class="col-md-6 col-lg-4">
-                <div class="card card-modern h-100 overflow-hidden text-center">
+                <div class="card card-modern h-100 overflow-hidden text-center bg-white">
                     {% if member.photo %}
                         <img src="{{ member.photo.url }}" class="card-img-top" alt="{{ member.name }}" style="height: 280px; object-fit: cover;">
                     {% else %}
@@ -142,37 +216,9 @@
                     </div>
                 </div>
             </div>
-            {% empty %}
-            <!-- Default Team Cards (Shown until TeamMembers are added in /admin) -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card card-modern h-100 overflow-hidden text-center">
-                    <img src="{% static 'img/team2.jpg' %}" class="card-img-top" alt="Luke Tseka" style="height: 280px; object-fit: cover;">
-                    <div class="card-body p-4">
-                        <h5 class="fw-bold mb-1">Luke Tseka</h5>
-                        <p class="text-primary-custom small fw-semibold mb-0">Executive Director</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card card-modern h-100 overflow-hidden text-center">
-                    <img src="{% static 'img/team1.jpg' %}" class="card-img-top" alt="Clementina Tseka" style="height: 280px; object-fit: cover;">
-                    <div class="card-body p-4">
-                        <h5 class="fw-bold mb-1">Clementina Tseka</h5>
-                        <p class="text-primary-custom small fw-semibold mb-0">Vice Board Chair</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card card-modern h-100 overflow-hidden text-center">
-                    <img src="{% static 'img/team1.jpg' %}" class="card-img-top" alt="Program Coordinator" style="height: 280px; object-fit: cover;">
-                    <div class="card-body p-4">
-                        <h5 class="fw-bold mb-1">LASUDO Team</h5>
-                        <p class="text-primary-custom small fw-semibold mb-0">Program Coordination</p>
-                    </div>
-                </div>
-            </div>
             {% endfor %}
         </div>
     </div>
 </section>
+{% endif %}
 {% endblock %}

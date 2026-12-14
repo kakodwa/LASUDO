@@ -2,13 +2,24 @@ from django.contrib import admin
 from .models import (
     OrganizationConfig, ImpactMetric, Cause,
     Event, TeamMember, VolunteerApplication, ContactMessage,
-    Vacancy, JobApplication,Donation
+    Vacancy, JobApplication,Donation, CoreValue, WorkPrinciple
 )
 
 admin.site.register(OrganizationConfig)
 admin.site.register(ImpactMetric)
 admin.site.register(TeamMember)
 admin.site.register(Event)
+
+
+@admin.register(CoreValue)
+class CoreValueAdmin(admin.ModelAdmin):
+    list_display = ("title", "order")
+    list_editable = ("order",)
+
+@admin.register(WorkPrinciple)
+class WorkPrincipleAdmin(admin.ModelAdmin):
+    list_display = ("title", "order")
+    list_editable = ("order",)
 
 
 @admin.register(Donation)

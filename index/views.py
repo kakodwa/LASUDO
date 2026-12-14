@@ -8,7 +8,7 @@ from django.http import JsonResponse
 
 from .models import (
     Cause, ImpactMetric, TeamMember, Event,
-    VolunteerApplication, ContactMessage, Vacancy, JobApplication, Donation
+    VolunteerApplication, ContactMessage, Vacancy, JobApplication, Donation, CoreValue, WorkPrinciple
 )
 from .paychangu_service import PayChanguService
 
@@ -25,10 +25,18 @@ def home(request):
         "events": upcoming_events,
     })
 
+
 def about(request):
     team = TeamMember.objects.all()
     metrics = ImpactMetric.objects.all()
-    return render(request, "index/about-us.html", {"team": team, "metrics": metrics})
+    core_values = CoreValue.objects.all()
+    work_principles = WorkPrinciple.objects.all()
+    return render(request, "index/about-us.html", {
+        "team": team,
+        "metrics": metrics,
+        "core_values": core_values,
+        "work_principles": work_principles,
+    })
 
 
 def what_we_do(request):
