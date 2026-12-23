@@ -22,13 +22,14 @@ SECRET_KEY = os.environ.get(
     "django-insecure-8g59*dl#d@a!v^v)ex#7-c8ndz*jx5q1r3*j@4xv#_50%n(_#q"
 )
 
+# DEBUG configuration
 DEBUG = os.environ.get(
     "DEBUG", "False" if IS_PRODUCTION else "True"
 ).strip().lower() in ("true", "1", "yes")
 
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "lasudo.org,www.lasudo.org" if IS_PRODUCTION else "localhost,127.0.0.1"
+    "lasudo.org,www.lasudo.org" if not DEBUG else "localhost,127.0.0.1"
 ).split(",")
 
 # PayChangu
@@ -82,13 +83,30 @@ WSGI_APPLICATION = "ngo.wsgi.application"
 
 # =====================================================
 # DATABASE CONFIGURATION
-# DEVELOPMENT: Neon PostgreSQL
-# PRODUCTION: Namecheap MySQL
+# DEBUG=True  : Neon PostgreSQL (Development)
+# DEBUG=False : Namecheap MySQL (Production)
 # =====================================================
 
-if IS_PRODUCTION:
+if DEBUG:
+    # Development: Neon PostgreSQL
+    DATABASE_URL = os.environ.get("DATABASE_URL")
 
-    # Namecheap MySQL
+    if not DATABASE_URL:
+        raise ValueError(
+            "DATABASE_URL must be configured when DEBUG=True."
+        )
+
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            conn_health_checks=True,
+            ssl_require=True,
+        )
+    }
+
+else:
+    # Production: Namecheap MySQL
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
@@ -101,25 +119,6 @@ if IS_PRODUCTION:
                 "charset": "utf8mb4",
             },
         }
-    }
-
-else:
-
-    # Development: Neon PostgreSQL
-    DATABASE_URL = os.environ.get("DATABASE_URL")
-
-    if not DATABASE_URL:
-        raise ValueError(
-            "DATABASE_URL must be configured for development."
-        )
-
-    DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-            ssl_require=True,
-        )
     }
 
 
@@ -178,8 +177,9 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+
 # Production security
-if IS_PRODUCTION:
+if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
