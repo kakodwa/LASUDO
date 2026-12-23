@@ -1,0 +1,448 @@
+[
+{
+  "model": "index.organizationconfig",
+  "pk": 1,
+  "fields": {
+    "name": "Ladders for Sustainable Development Organisation (LASUDO)",
+    "tagline": "Building pathways to dignity, inclusion and sustainable livelihoods.",
+    "who_we_are": "Ladders for Sustainable Development Organisation (LASUDO) is a community-rooted, non-profit organisation established to help individuals, families and communities overcome barriers to opportunity and build secure, dignified and resilient futures. Based in Balaka District, Malawi, LASUDO prioritises people who are often excluded from development opportunities, including persons with disabilities, women, children, young people and vulnerable households.\r\n\r\nLASUDO combines community engagement, practical skills development, inclusion, local partnerships and accountable programme delivery. Its approach seeks to move beyond short-term assistance by strengthening people’s capabilities, access to services, livelihoods and participation in decisions that affect their lives.",
+    "mission_statement": "To empower vulnerable and underserved people through inclusive education, disability rights and participation, mental wellbeing, environmental stewardship and sustainable livelihoods, working with communities and partners to deliver accountable, locally led solutions.",
+    "vision_statement": "A just, inclusive and resilient society in which every person has the opportunity, skills and support to live with dignity and contribute to sustainable community development.",
+    "target_communities": "LASUDO prioritises persons with disabilities; women and girls; children and adolescents facing protection or education barriers; young people; widows; low-income households; and communities affected by environmental and livelihood shocks. Project eligibility is determined transparently using needs-based criteria and non-discrimination principles.",
+    "geographic_focus": "LASUDO is based in Balaka District, Malawi, with an initial programme focus on Balaka and surrounding communities. Expansion to other districts depends on demonstrated need, organisational capacity, funding, local partnerships and applicable approvals.",
+    "logo": "media/branding/Untitled_Design_7_uawkju",
+    "primary_color": "#0F766E",
+    "accent_color": "#F59E0B",
+    "email": "lasudosecretariate@gmail.com",
+    "phone": "+265 884 447 542",
+    "address": "Balaka Depot - Balaka Debate Club Office, P.O. Box 261, Balaka, Malawi",
+    "facebook_url": "",
+    "twitter_url": "",
+    "instagram_url": "",
+    "linkedin_url": ""
+  }
+},
+{
+  "model": "index.corevalue",
+  "pk": 1,
+  "fields": {
+    "title": "Dignity and respect",
+    "description": "Every person has equal worth and must be treated fairly.",
+    "icon_class": "bi-heart-fill",
+    "order": 1
+  }
+},
+{
+  "model": "index.corevalue",
+  "pk": 2,
+  "fields": {
+    "title": "Inclusion and accessibility",
+    "description": "Remove barriers to meaningful participation, especially for persons with disabilities.",
+    "icon_class": "bi-universal-access",
+    "order": 2
+  }
+},
+{
+  "model": "index.corevalue",
+  "pk": 3,
+  "fields": {
+    "title": "Integrity and accountability",
+    "description": "Manage resources honestly and report results transparently.",
+    "icon_class": "bi-shield-check",
+    "order": 3
+  }
+},
+{
+  "model": "index.corevalue",
+  "pk": 4,
+  "fields": {
+    "title": "Community leadership",
+    "description": "Listen to communities and support locally owned solutions.",
+    "icon_class": "bi-people-fill",
+    "order": 4
+  }
+},
+{
+  "model": "index.corevalue",
+  "pk": 5,
+  "fields": {
+    "title": "Equity and safeguarding",
+    "description": "Prevent discrimination, exploitation, abuse and harm.",
+    "icon_class": "bi-person-check-fill",
+    "order": 5
+  }
+},
+{
+  "model": "index.corevalue",
+  "pk": 6,
+  "fields": {
+    "title": "Learning and innovation",
+    "description": "Use evidence, feedback and reflection to improve.",
+    "icon_class": "bi-lightbulb-fill",
+    "order": 6
+  }
+},
+{
+  "model": "index.corevalue",
+  "pk": 7,
+  "fields": {
+    "title": "Sustainability",
+    "description": "Strengthen local capacity, partnerships and lasting benefits.",
+    "icon_class": "bi-tree-fill",
+    "order": 7
+  }
+},
+{
+  "model": "index.workprinciple",
+  "pk": 1,
+  "fields": {
+    "title": "Community-led design",
+    "description": "Consult intended participants and local structures before designing activities.",
+    "order": 1
+  }
+},
+{
+  "model": "index.workprinciple",
+  "pk": 2,
+  "fields": {
+    "title": "Rights-based inclusion",
+    "description": "Identify and reduce physical, communication, attitudinal and institutional barriers.",
+    "order": 2
+  }
+},
+{
+  "model": "index.workprinciple",
+  "pk": 3,
+  "fields": {
+    "title": "Partnership",
+    "description": "Coordinate with district authorities, service providers, civil society and private actors.",
+    "order": 3
+  }
+},
+{
+  "model": "index.workprinciple",
+  "pk": 4,
+  "fields": {
+    "title": "Safeguarding",
+    "description": "Apply safer recruitment, codes of conduct, complaints channels and referral protocols.",
+    "order": 4
+  }
+},
+{
+  "model": "index.workprinciple",
+  "pk": 5,
+  "fields": {
+    "title": "Results and learning",
+    "description": "Establish baselines, targets, indicators and regular monitoring.",
+    "order": 5
+  }
+},
+{
+  "model": "index.workprinciple",
+  "pk": 6,
+  "fields": {
+    "title": "Value for money",
+    "description": "Budget realistically, procure fairly and document expenditure.",
+    "order": 6
+  }
+},
+{
+  "model": "index.workprinciple",
+  "pk": 7,
+  "fields": {
+    "title": "Sustainability",
+    "description": "Build local skills, ownership, maintenance plans and market connections.",
+    "order": 7
+  }
+},
+{
+  "model": "index.impactmetric",
+  "pk": 1,
+  "fields": {
+    "label": "Wheelchairs distributed to children with disabilities in Balaka",
+    "value": "25",
+    "icon_class": "bi-universal-access",
+    "order": 1
+  }
+},
+{
+  "model": "index.impactmetric",
+  "pk": 2,
+  "fields": {
+    "label": "Tricycles maintained for persons with disabilities",
+    "value": "10",
+    "icon_class": "bi-tools",
+    "order": 2
+  }
+},
+{
+  "model": "index.impactmetric",
+  "pk": 3,
+  "fields": {
+    "label": "Persons with disabilities supported with monthly income contributions",
+    "value": "60",
+    "icon_class": "bi-people-fill",
+    "order": 3
+  }
+},
+{
+  "model": "index.impactmetric",
+  "pk": 4,
+  "fields": {
+    "label": "Trees planted in Traditional Authority Nkaya (toward 10,000 target)",
+    "value": "3,000+",
+    "icon_class": "bi-tree-fill",
+    "order": 4
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 1,
+  "fields": {
+    "title": "Wheels of Hope Initiative",
+    "slug": "wheels-of-hope-initiative",
+    "category": "Community",
+    "summary": "The Wheels of Hope Initiative is a LASUDO-led resource mobilisation programme aimed at improving mobility, independence and inclusion for persons with disabilities, particularly children and adults who face challenges accessing reliable mobility aids.",
+    "description": "The Wheels of Hope Initiative is a LASUDO-led resource mobilisation programme aimed at improving mobility, independence and inclusion for persons with disabilities, particularly children and adults who face challenges accessing reliable mobility aids.\r\n\r\nThrough the initiative, LASUDO mobilises financial and material resources to maintain and repair wheelchairs and tricycles by replacing worn-out tyres, inner tubes and other essential components. This helps beneficiaries continue using their mobility devices safely, reduces the burden of repair costs on vulnerable households and promotes dignity, independence and participation in community life.\r\n\r\nTo date, the initiative has supported over 15 people through the maintenance and repair of their wheelchairs and tricycles. In addition, LASUDO has distributed 25 wheelchairs to children with disabilities, helping improve their mobility and access to education, healthcare, family life and other community activities.\r\n\r\nThrough Wheels of Hope, LASUDO seeks to address mobility barriers, promote disability inclusion and ensure that persons with disabilities are not left behind. The organisation continues to mobilise partnerships and resources to reach more people in need of mobility support.",
+    "image": "media/causes/Community_Gathering_Under_the_Trees_qpdvtv",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": true,
+    "created_at": "2026-12-13T10:50:45.284Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 2,
+  "fields": {
+    "title": "Environmental Conservation and Tree Planting",
+    "slug": "environmental-conservation-and-tree-planting",
+    "category": "Community",
+    "summary": "LASUDO is actively supporting communities in Traditional Authority (T/A) Nkaya, Balaka District, to promote environmental conservation through community-led tree planting initiatives. The organisation works with local villages to encourage tree planting,",
+    "description": "LASUDO is actively supporting communities in Traditional Authority (T/A) Nkaya, Balaka District, to promote environmental conservation through community-led tree planting initiatives. The organisation works with local villages to encourage tree planting, environmental awareness and sustainable management of natural resources.\r\nIn the previous year, LASUDO supported communities in planting over 10,000 tree seedlings as part of its efforts to restore degraded environments, promote biodiversity, reduce deforestation and strengthen community resilience to climate change. These initiatives also encourage local communities to take responsibility for protecting trees and conserving their natural environment for present and future generations.",
+    "image": "media/causes/Screenshot_2026-12-13_125254_pgebvj",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": true,
+    "created_at": "2026-12-13T10:53:14.008Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 3,
+  "fields": {
+    "title": "Membership and Participation in the Balaka CSO Network",
+    "slug": "membership-and-participation-in-the-balaka-cso-net",
+    "category": "Community",
+    "summary": "LASUDO is an active member of the Balaka Civil Society Organisations (CSO) Network, which brings together civil society organisations to strengthen collaboration, coordination and collective action on community development issues.",
+    "description": "LASUDO is an active member of the Balaka Civil Society Organisations (CSO) Network, which brings together civil society organisations to strengthen collaboration, coordination and collective action on community development issues.\r\nOn 25 November 2026, the Balaka CSO Network held its Annual General Meeting (AGM), during which new office bearers were elected to lead the network for a two-year term. LASUDO participated in the meeting and demonstrated its commitment to supporting the network by donating drinking water for participants.\r\nThis contribution reflects LASUDO's commitment to promoting collaboration, solidarity and active participation in strengthening civil society organisations in Balaka District.",
+    "image": "media/causes/WhatsApp_Image_2026-12-07_at_19.17.21_wu41vs",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": false,
+    "created_at": "2026-12-13T10:56:40.039Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 4,
+  "fields": {
+    "title": "Cash Transfer Programme for Older Persons and Persons with Disabilities",
+    "slug": "cash-transfer-programme-for-older-persons-and-pers",
+    "category": "Community",
+    "summary": "Ladders for Sustainable Development Organisation (LASUDO), in partnership with Mama Amina Foundation, is implementing a cash transfer programme targeting vulnerable older persons and persons with disabilities.",
+    "description": "Ladders for Sustainable Development Organisation (LASUDO), in partnership with Mama Amina Foundation, is implementing a cash transfer programme targeting vulnerable older persons and persons with disabilities. \r\n\r\nThe programme currently reaches 150 beneficiaries, with each beneficiary receiving US$29 per month to support their basic needs, improve their well-being and promote dignity.\r\n\r\nThe financial assistance enables beneficiaries to access essential necessities, including food, healthcare and other household needs.",
+    "image": "media/causes/Community_Gathering_Beneath_the_Green_Canopy_r0rkmy",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": true,
+    "created_at": "2026-12-13T10:58:37.421Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 5,
+  "fields": {
+    "title": "Disability Inclusion and Equal Participation",
+    "slug": "disability-inclusion-and-equal-participation",
+    "category": "Disability Rights",
+    "summary": "Promoting the rights, independence and participation of persons with disabilities through accessible services and assistive-device support.",
+    "description": "Promote the rights, independence and participation of persons with disabilities through accessible services, assistive-device support and referrals, inclusive livelihoods, skills development, awareness and engagement with duty bearers.",
+    "image": "",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": true,
+    "created_at": "2026-12-14T09:44:55.975Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 6,
+  "fields": {
+    "title": "Education, Child and Youth Development",
+    "slug": "education-child-and-youth-development",
+    "category": "Education & Youth",
+    "summary": "Supporting vulnerable children and young people, including orphans and street-connected children, to access education and mentorship.",
+    "description": "Support vulnerable children and young people, including orphans and street-connected children, to access education, learning materials, life skills, vocational pathways, mentorship and protective community environments.",
+    "image": "",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": true,
+    "created_at": "2026-12-14T09:44:57.760Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 7,
+  "fields": {
+    "title": "Women’s Economic Empowerment and Livelihoods",
+    "slug": "womens-economic-empowerment-and-livelihoods",
+    "category": "Economic Empowerment",
+    "summary": "Strengthening women’s access to vocational and business skills, savings, financial literacy and inclusive income opportunities.",
+    "description": "Strengthen women’s access to vocational and business skills, savings, financial literacy, market linkages and inclusive income-generating opportunities, with deliberate attention to women with disabilities.",
+    "image": "",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": true,
+    "created_at": "2026-12-14T09:44:59.817Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 8,
+  "fields": {
+    "title": "Mental Health and Psychosocial Wellbeing",
+    "slug": "mental-health-and-psychosocial-wellbeing",
+    "category": "Health & Wellbeing",
+    "summary": "Promoting mental health literacy, stigma reduction, peer and community support, and safe referral pathways.",
+    "description": "Promote mental health literacy, stigma reduction, peer and community support, psychosocial wellbeing and safe referral pathways to qualified service providers. LASUDO does not replace clinical care.",
+    "image": "",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": false,
+    "created_at": "2026-12-14T09:45:01.661Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 9,
+  "fields": {
+    "title": "Environment and Climate Resilience",
+    "slug": "environment-and-climate-resilience",
+    "category": "Environment",
+    "summary": "Mobilising communities for tree growing and survival, environmental education, and climate-smart resilience initiatives.",
+    "description": "Mobilise communities for tree growing and survival, environmental education, natural resource protection, climate-smart practices and locally appropriate resilience initiatives.",
+    "image": "",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": false,
+    "created_at": "2026-12-14T09:45:03.475Z"
+  }
+},
+{
+  "model": "index.cause",
+  "pk": 10,
+  "fields": {
+    "title": "Community Development and Partnerships",
+    "slug": "community-development-and-partnerships",
+    "category": "Partnerships",
+    "summary": "Supporting community participation, volunteerism, local leadership, and collaboration with government and development partners.",
+    "description": "Support community participation, volunteerism, local leadership, referral networks and collaboration with government, civil society, private sector and development partners.",
+    "image": "",
+    "goal_amount": "10000.00",
+    "raised_amount": "0.00",
+    "is_featured": false,
+    "created_at": "2026-12-14T09:45:05.315Z"
+  }
+},
+{
+  "model": "index.volunteerapplication",
+  "pk": 1,
+  "fields": {
+    "full_name": "Augustin chipala ",
+    "email": "augustinchipala600@gmail.com",
+    "phone": "995322612",
+    "area_of_interest": "Education & Mentorship",
+    "availability": "7 days at a week ",
+    "message": "To assist people with disability ",
+    "submitted_at": "2026-12-13T15:38:40.564Z"
+  }
+},
+{
+  "model": "index.contactmessage",
+  "pk": 1,
+  "fields": {
+    "name": "Juliana Bryant",
+    "email": "julianabryant855@gmail.com",
+    "subject": "Get Your Website on Google’s First Page",
+    "message": "Hello http://lasudo.org,\r\n\r\nI wanted to reach out to see if you’re open to exploring ways to grow your website traffic and boost online performance.\r\n\r\nWe offer customized SEO services that deliver measurable improvements.\r\n\r\nOnce you share your target keywords and target market, I’ll send a full proposal.\r\n\r\nBest Regards,\r\nJuliana",
+    "created_at": "2026-12-14T14:52:20.811Z"
+  }
+},
+{
+  "model": "index.contactmessage",
+  "pk": 2,
+  "fields": {
+    "name": " Mishra",
+    "email": "arpit.dgtlsolution@gmail.com",
+    "subject": "Re: SEO Opportunities for http://lasudo.org ",
+    "message": "Hi there, \r\n\r\nI recently came across http://lasudo.org and noticed an opportunity to improve your website's online visibility and reach a wider audience.\r\n\r\nWith search evolving rapidly, businesses need more than traditional SEO to stay ahead. \r\n\r\nA combination of SEO and GEO can help your business gain visibility not only on Google but also across AI-powered platforms like ChatGPT, Google Gemini, and Perplexity.\r\n\r\nWould you be interested in exploring how SEO + GEO can help your business grow online?\r\n\r\nLooking forward to hearing from you.\r\n\r\nBest regards,\r\nArpit",
+    "created_at": "2026-12-15T05:41:43.359Z"
+  }
+},
+{
+  "model": "index.contactmessage",
+  "pk": 3,
+  "fields": {
+    "name": "Roseann Hartz",
+    "email": "hello@ultraleadgeneration.com",
+    "subject": "Who is calling your new leads?",
+    "message": "Hey team,\r\n\r\nI'm reaching out through your contact form for a reason. Imagine I'm a customer: how soon before you call me?\r\n\r\nA study of 433 companies found that only 7% answered a web form within 5 minutes. More than half hadn't replied after 5 business days. With us, you'd be in the 7%.\r\n\r\nWhen someone leaves their number on your site, we call them about 30 seconds later, and you choose who they talk to:\r\n\r\n1. You or your staff. We ring your phone and connect you while they're still on your website. Busy or closed? Our AI takes the call.\r\n\r\n2. An AI voice agent. It handles questions, finds out what they need and books the appointment, 24/7, then sends you a full transcript.\r\n\r\nTest it yourself: visit https://ultraleadgeneration.com, click the blue phone icon at the bottom right and enter your number. It will call you. You'll hear the AI option.\r\n\r\nThe first 14 days are free. No credit card is needed on our Basic plan. A real person helps you get set up.\r\n\r\nThank you,\r\nRoseann, Ultra Lead Generation\r\n\r\nNot for you? Opt out here: https://ultraleadgeneration.com/unsubscribe.aspx?d=lasudo.org",
+    "created_at": "2026-12-16T17:31:07.499Z"
+  }
+},
+{
+  "model": "index.contactmessage",
+  "pk": 4,
+  "fields": {
+    "name": "Carri Bauer",
+    "email": "hello@amazingleadgen.com",
+    "subject": "Every website lead, called in about 30 seconds",
+    "message": "Hey there,\r\n\r\nI sent this using the contact form on your site. If I were a real customer, the clock would already be running.\r\n\r\nResearch from MIT showed that calling a online lead within 5 minutes, instead of 30, makes you 100 times more likely to connect with them. We make that call for you.\r\n\r\nThe moment a customer leaves their number on your website, we call them in about 30 seconds, and you pick who answers:\r\n\r\n1. You or your staff. We ring your phone and connect you while they're still on your site. Can't pick up? Our AI takes the call.\r\n\r\n2. Our AI, on every call. It handles questions, qualifies them and books the appointment, day or night, then sends you a full transcript.\r\n\r\nHear it for yourself: go to https://ultraleadgeneration.com, click the blue phone icon at the bottom right and type in your number. We'll call you. The demo is the AI option.\r\n\r\nIt's free for 14 days. A real person helps you get set up. No credit card is needed on our Basic plan.\r\n\r\nTalk soon,\r\nCarri, Ultra Lead Generation\r\n\r\nNot interested? Unsubscribe here: https://ultraleadgeneration.com/unsubscribe.aspx?d=lasudo.org",
+    "created_at": "2026-12-18T20:46:37.028Z"
+  }
+},
+{
+  "model": "index.contactmessage",
+  "pk": 5,
+  "fields": {
+    "name": "To the http://lasudo.org/fekal0911 Admin",
+    "email": "pirduhina96@gmail.com",
+    "subject": "Hello http://lasudo.org/fekal0911 Owner",
+    "message": "Hi http://lasudo.org/fekal0911 Administrator",
+    "created_at": "2026-12-19T00:55:07.486Z"
+  }
+},
+{
+  "model": "index.contactmessage",
+  "pk": 6,
+  "fields": {
+    "name": "Chandra Dugan",
+    "email": "hello@firstleadgen.com",
+    "subject": "Don't miss another website lead",
+    "message": "Hi there,\r\n\r\nI'm writing through your contact form for a reason. If I were a customer, would you call me back in the next 5 minutes?\r\n\r\nThe best time to call a new lead is right when they get in touch, before they move on to a competitor. Our software makes that call for you.\r\n\r\nAs soon as a visitor requests a call on your website, we call them in about 30 seconds, and you pick who they talk to:\r\n\r\n1. You or your team. We ring your phone and connect you while they're still on your website. Miss it? Our AI takes the call.\r\n\r\n2. Our AI, on every call. It answers their questions, qualifies them and books the appointment, around the clock, then sends you a full transcript.\r\n\r\nTry it: go to https://boostleadgen.com, click the blue phone icon in the bottom corner and type in your number. It calls you. The demo shows the AI option.\r\n\r\nNo credit card is needed on our Basic plan. The first 14 days are free. A real person helps you get set up.\r\n\r\nBest,\r\nChandra, Boost Lead Gen\r\n\r\nNot a fit? Opt out here: https://boostleadgen.com/unsubscribe.aspx?d=lasudo.org",
+    "created_at": "2026-12-19T13:17:38.985Z"
+  }
+},
+{
+  "model": "index.contactmessage",
+  "pk": 7,
+  "fields": {
+    "name": "Merissa Counts",
+    "email": "domains@search-lasudo.org",
+    "subject": "Results for lasudo.org",
+    "message": "Dear Sir/Madam\r\n\r\nList lasudo.org in Google's Search Index to be displayed in online search results!\r\n\r\nFeature lasudo.org now: indexsubmit.live",
+    "created_at": "2026-12-21T17:08:00.084Z"
+  }
+}
+]
