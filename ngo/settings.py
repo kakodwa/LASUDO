@@ -8,9 +8,10 @@ import os
 import dj_database_url
 from dotenv import load_dotenv
 
-load_dotenv()
-
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load the project's .env and override existing environment variables
+load_dotenv(BASE_DIR / ".env", override=True)
 
 # Environment configuration
 ENVIRONMENT = os.environ.get("ENVIRONMENT", "development").strip().lower()
