@@ -74,14 +74,45 @@ TEMPLATES = [
 WSGI_APPLICATION = "ngo.wsgi.application"
 
 # Neon PostgreSQL Database (falls back to SQLite locally if DATABASE_URL is not set)
-DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
-        conn_max_age=600,
-        conn_health_checks=True,
-        ssl_require=bool(os.environ.get("DATABASE_URL")),
-    )
-}
+# Neon PostgreSQL when DEBUG=True; local SQLite when DEBUG=False
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+DB_NAME = os.environ.get("DB_NAME", "").strip()
+DB_USER = os.environ.get("DB_USER", "").strip()
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "").strip()
+DB_HOST = os.environ.get("DB_HOST", "").strip()
+DB_PORT = os.environ.get("DB_PORT", "5432").strip() or "5432"
+
+if DEBUG and (DATABASE_URL or (DB_NAME and DB_USER and DB_HOST)):
+    if DATABASE_URL:
+        DATABASES = {
+            "default": dj_database_url.config(
+                default=DATABASE_URL,
+                conn_max_age=600,
+                conn_health_checks=True,
+                ssl_require=True,
+            )
+        }
+    else:
+        DATABASES = {
+            "default": {
+                "ENGINE": "django.db.backends.postgresql",
+                "NAME": DB_NAME,
+                "USER": DB_USER,
+                "PASSWORD": DB_PASSWORD,
+                "HOST": DB_HOST,
+                "PORT": DB_PORT,
+                "CONN_MAX_AGE": 600,
+                "CONN_HEALTH_CHECKS": True,
+                "OPTIONS": {"sslmode": "require"},
+            }
+        }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
