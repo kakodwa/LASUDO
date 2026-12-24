@@ -77,8 +77,8 @@ WSGI_APPLICATION = "ngo.wsgi.application"
 DB_NAME = os.environ.get("DB_NAME", "").strip()
 DB_USER = os.environ.get("DB_USER", "").strip()
 DB_PASSWORD = os.environ.get("DB_PASSWORD", "").strip()
-DB_HOST = os.environ.get("DB_HOST", "").strip()
-DB_PORT = os.environ.get("DB_PORT", "5432").strip() or "5432"
+DB_HOST = os.environ.get("DB_HOST", "localhost").strip() or "localhost"
+DB_PORT = int((os.environ.get("DB_PORT", "3306").strip() or "3306"))
 
 if DEBUG:
     DATABASES = {
@@ -99,7 +99,6 @@ else:
             "PORT": DB_PORT,
             "CONN_MAX_AGE": 600,
             "CONN_HEALTH_CHECKS": True,
-            "OPTIONS": {"sslmode": "require"},
         }
     }
 
