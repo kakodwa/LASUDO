@@ -1,0 +1,68 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    .info-wrap { max-width: 1200px; margin: 0 auto; padding: 24px 28px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 18px; }
+    .info-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 1rem; padding: 20px; }
+    .info-card h3 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+    .secret-box { background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 0.65rem; padding: 12px; font-size: 0.85rem; margin-top: 10px; }
+    .warn-note { background: #FEF3C7; color: #92400E; padding: 12px 16px; border-radius: 0.75rem; font-size: 0.85rem; font-weight: 600; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 50rem; font-weight: 700; font-size: 0.83rem; text-decoration: none !important; background: var(--primary); color: #fff !important; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="info-wrap">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+            <h1 style="margin:0; font-weight:800;">{{ title }}</h1>
+            <p style="margin:4px 0 0; color:#64748B;">Infrastructure, renewals, repository, and account details for LASUDO.</p>
+        </div>
+        <a href="{% url 'admin:index' %}" class="back-btn">Back to Dashboard</a>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Developer Support (IKPixels)</h3>
+            <p><strong>Website:</strong> {{ developer.website }}</p>
+            <p><strong>Email:</strong> {{ developer.email }}</p>
+            <p style="margin-bottom:0;"><strong>Phone:</strong> {{ developer.phone }}</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Hosting &amp; Domain Renewals</h3>
+            <p><strong>Host:</strong> {{ hosting.provider }} (managed by {{ hosting.managed_by }})</p>
+            <p><strong>Monthly Hosting:</strong> {{ hosting.monthly_due_note }}</p>
+            <p><strong>Domain Renewal:</strong> {{ hosting.domain_renewal_note }}</p>
+            <p style="margin-bottom:0;"><strong>Billing:</strong> {{ hosting.billing_note }}</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Tech Stack &amp; Storage</h3>
+            <p><strong>Built With:</strong> {{ stack|join:", " }}</p>
+            <p><strong>GitHub Repository:</strong> {{ repo_label }}</p>
+            <p style="margin-bottom:0;"><strong>Media Storage:</strong> {{ storage_label }}</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Project Account Access</h3>
+            <p><strong>Project Email:</strong> {{ project_email }} (project use only, not personal/business)</p>
+            {% if is_superuser %}
+                <div class="secret-box">
+                    <div><strong>Login Email:</strong> lasudo.py@gmail.com</div>
+                    <div><strong>Password:</strong> Lasudo@#2026</div>
+                    <div style="color:#64748B; font-size:0.78rem; margin-top:6px;">
+                        Authorized for GitHub repository and Cloudinary media access.
+                    </div>
+                </div>
+            {% else %}
+                <div class="warn-note">
+                    Account credentials are restricted to superusers only. Contact IKPixels support for access.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

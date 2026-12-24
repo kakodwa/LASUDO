@@ -1,0 +1,547 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static log %}
+
+{% block coltype %}colM{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    #content {
+        width: auto !important;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 24px 28px !important;
+    }
+
+    .dash-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+    .dash-header h1 {
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        margin: 0;
+    }
+    .dash-subtitle {
+        color: #64748B;
+        font-size: 0.88rem;
+        margin: 2px 0 0;
+    }
+    .dash-quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .dash-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 50rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .dash-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .dash-btn-primary { background: var(--primary); color: #ffffff !important; }
+    .dash-btn-accent { background: var(--accent); color: #0F172A !important; }
+    .dash-btn-outline { background: #ffffff; color: var(--text-dark) !important; border: 1px solid #CBD5E1; }
+
+    /* KPI Grid */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    .kpi-card {
+        background: #ffffff;
+        border: 1px solid #E2E8F0;
+        border-radius: 1rem;
+        padding: 18px 20px;
+        text-decoration: none !important;
+        color: inherit !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .kpi-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+    .kpi-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+    .kpi-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #64748B;
+    }
+    .kpi-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 0.65rem;
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+    .kpi-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        line-height: 1.2;
+        margin-bottom: 4px;
+    }
+    .kpi-meta {
+        font-size: 0.78rem;
+        color: #64748B;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+    .chart-card {
+        background: #ffffff;
+        border: 1px solid #E2E8F0;
+        border-radius: 1rem;
+        padding: 20px;
+    }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-6 { grid-column: span 6; }
+
+    @media (max-width: 1024px) {
+        .col-span-8, .col-span-4, .col-span-6 { grid-column: span 12; }
+    }
+
+    .chart-title {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin: 0 0 4px;
+    }
+    .chart-sub {
+        font-size: 0.78rem;
+        color: #64748B;
+        margin: 0 0 14px;
+    }
+    .canvas-wrap {
+        position: relative;
+        height: 250px;
+        width: 100%;
+    }
+
+    /* Recent Donations Table */
+    .table-card {
+        background: #ffffff;
+        border: 1px solid #E2E8F0;
+        border-radius: 1rem;
+        overflow: hidden;
+        margin-bottom: 28px;
+    }
+    .table-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+    .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+    }
+    .dash-table th {
+        background: #F8FAFC;
+        color: #64748B;
+        font-weight: 700;
+        text-align: left;
+        padding: 11px 18px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+    .dash-table td {
+        padding: 12px 18px;
+        border-bottom: 1px solid #F1F5F9;
+        color: var(--text-dark);
+    }
+    .status-pill {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 50rem;
+        font-size: 0.73rem;
+        font-weight: 700;
+        text-transform: capitalize;
+    }
+    .status-completed { background: #DCFCE7; color: #166534; }
+    .status-pending { background: #FEF3C7; color: #92400E; }
+    .status-failed { background: #FEE2E2; color: #991B1B; }
+
+    /* Bottom Admin Directory + Recent Activity Grid */
+    .admin-lower-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 22px;
+        align-items: start;
+    }
+    @media (max-width: 992px) {
+        .admin-lower-grid { grid-template-columns: 1fr; }
+    }
+    #content-related {
+        float: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dash-header">
+    <div>
+        <h1>{{ org.name|default:"Organization" }} Overview</h1>
+        <p class="dash-subtitle">Live impact, donation collections, and community operations</p>
+    </div>
+    <div class="dash-quick-actions">
+        <a href="{% url 'home' %}" target="_blank" class="dash-btn dash-btn-outline">
+            <i class="bi bi-box-arrow-up-right"></i> View Live Website
+        </a>
+        <a href="/admin/index/cause/add/" class="dash-btn dash-btn-primary">
+            <i class="bi bi-plus-lg"></i> New Program
+        </a>
+        <a href="/admin/index/vacancy/add/" class="dash-btn dash-btn-accent">
+            <i class="bi bi-briefcase-fill"></i> Post Vacancy
+        </a>
+    </div>
+</div>
+
+{% if dashboard %}
+<!-- KPI Summary Cards -->
+<div class="kpi-grid">
+    <a href="/admin/index/donation/?status__exact=completed" class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Total Raised</span>
+            <span class="kpi-icon"><i class="bi bi-cash-stack"></i></span>
+        </div>
+        <div>
+            <div class="kpi-value">MWK {{ dashboard.total_raised|floatformat:0 }}</div>
+            <div class="kpi-meta">{{ dashboard.completed_count }} completed • MWK {{ dashboard.raised_30d|floatformat:0 }} last 30d</div>
+        </div>
+    </a>
+
+    <a href="/admin/index/donation/" class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Payment Queue</span>
+            <span class="kpi-icon"><i class="bi bi-phone-vibrate"></i></span>
+        </div>
+        <div>
+            <div class="kpi-value">{{ dashboard.pending_count }} Pending</div>
+            <div class="kpi-meta">{{ dashboard.failed_count }} failed / cancelled attempts</div>
+        </div>
+    </a>
+
+    <a href="/admin/index/cause/" class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Programs & Events</span>
+            <span class="kpi-icon"><i class="bi bi-compass-fill"></i></span>
+        </div>
+        <div>
+            <div class="kpi-value">{{ dashboard.programs_count }} Programs</div>
+            <div class="kpi-meta">{{ dashboard.upcoming_events_count }} upcoming community event(s)</div>
+        </div>
+    </a>
+
+    <a href="/admin/index/volunteerapplication/" class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Volunteers</span>
+            <span class="kpi-icon"><i class="bi bi-people-fill"></i></span>
+        </div>
+        <div>
+            <div class="kpi-value">{{ dashboard.volunteers_count }}</div>
+            <div class="kpi-meta">+{{ dashboard.volunteers_30d }} new in the last 30 days</div>
+        </div>
+    </a>
+
+    <a href="/admin/index/jobapplication/" class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Recruitment</span>
+            <span class="kpi-icon"><i class="bi bi-file-earmark-person-fill"></i></span>
+        </div>
+        <div>
+            <div class="kpi-value">{{ dashboard.job_apps_count }} CVs</div>
+            <div class="kpi-meta">{{ dashboard.open_vacancies_count }} active open vacancy(ies)</div>
+        </div>
+    </a>
+
+    <a href="/admin/index/contactmessage/" class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Inbox & Team</span>
+            <span class="kpi-icon"><i class="bi bi-envelope-paper-fill"></i></span>
+        </div>
+        <div>
+            <div class="kpi-value">{{ dashboard.messages_count }} Messages</div>
+            <div class="kpi-meta">{{ dashboard.team_count }} team members • {{ dashboard.media_count }} gallery items</div>
+        </div>
+    </a>
+</div>
+
+<!-- Visual Charts Section -->
+<div class="charts-grid">
+    <div class="chart-card col-span-8">
+        <h3 class="chart-title">6-Month Donation Collection Trend (MWK)</h3>
+        <p class="chart-sub">Confirmed PayChangu mobile money and card contributions over the past 6 months</p>
+        <div class="canvas-wrap">
+            <canvas id="revenueTrendChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card col-span-4">
+        <h3 class="chart-title">Donations by Channel & Status</h3>
+        <p class="chart-sub">Completed transaction breakdown</p>
+        <div class="canvas-wrap">
+            <canvas id="methodDoughnutChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card col-span-6">
+        <h3 class="chart-title">Contributions by Program (MWK)</h3>
+        <p class="chart-sub">Distribution across active strategic programme areas</p>
+        <div class="canvas-wrap">
+            <canvas id="programBarChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card col-span-6">
+        <h3 class="chart-title">Community & Content Pipeline</h3>
+        <p class="chart-sub">Applications, inquiries, programs, and published media</p>
+        <div class="canvas-wrap">
+            <canvas id="engagementChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Donations Table -->
+<div class="table-card">
+    <div class="table-card-header">
+        <div>
+            <h3 class="chart-title" style="margin-bottom:2px;">Recent Donations</h3>
+            <span style="font-size:0.78rem; color:#64748B;">Latest PayChangu payment activity</span>
+        </div>
+        <a href="/admin/index/donation/" class="dash-btn dash-btn-outline">View All Donations</a>
+    </div>
+    <div style="overflow-x: auto;">
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Donor</th>
+                    <th>Program</th>
+                    <th>Channel</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in dashboard.recent_donations %}
+                <tr>
+                    <td><a href="/admin/index/donation/{{ d.id }}/change/" style="font-weight:700;">{{ d.payment_reference }}</a></td>
+                    <td>{{ d.donor_name }}</td>
+                    <td>{{ d.cause.title|default:"Where Most Needed"|truncatechars:30 }}</td>
+                    <td>{{ d.get_payment_method_display }}</td>
+                    <td style="font-weight:700;">{{ d.currency }} {{ d.amount|floatformat:0 }}</td>
+                    <td><span class="status-pill status-{{ d.status }}">{{ d.status }}</span></td>
+                    <td style="color:#64748B;">{{ d.created_at|date:"M d, Y H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align:center; padding: 24px; color:#64748B;">
+                        No donations recorded yet. Test or live transactions on <code>/donate/</code> appear here automatically.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{ dashboard.chart_data|json_script:"admin-dashboard-data" }}
+{% endif %}
+
+<!-- Standard Django Admin Model Directory & Recent Actions -->
+<div class="admin-lower-grid">
+    <div id="content-main">
+        {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+    </div>
+
+    <div id="content-related">
+        <div class="module" id="recent-actions-module">
+            <h2>{% translate 'Recent actions' %}</h2>
+            <div style="padding: 14px 18px;">
+                {% get_admin_log 8 as admin_log for_user user %}
+                {% if not admin_log %}
+                    <p style="color:#64748B; font-size:0.85rem; margin:0;">{% translate 'None available' %}</p>
+                {% else %}
+                    <ul class="actionlist" style="margin:0; padding:0; list-style:none;">
+                        {% for entry in admin_log %}
+                        <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}" style="margin-bottom:10px; font-size:0.84rem;">
+                            {% if entry.is_deletion or not entry.get_admin_url %}
+                                {{ entry.object_repr }}
+                            {% else %}
+                                <a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+                            {% endif %}
+                            {% if entry.content_type %}
+                                <span class="mini quiet" style="display:block; color:#64748B; font-size:0.75rem;">
+                                    {% filter capfirst %}{{ entry.content_type.name }}{% endfilter %}
+                                </span>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if dashboard %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dataEl = document.getElementById("admin-dashboard-data");
+    if (!dataEl || typeof Chart === "undefined") return;
+
+    const d = JSON.parse(dataEl.textContent);
+    const rootStyles = getComputedStyle(document.documentElement);
+    const primary = (rootStyles.getPropertyValue("--primary") || "#0F766E").trim();
+    const accent = (rootStyles.getPropertyValue("--accent") || "#F59E0B").trim();
+
+    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+    Chart.defaults.color = "#64748B";
+
+    // 1. 6-Month Revenue Area Line Chart
+    new Chart(document.getElementById("revenueTrendChart"), {
+        type: "line",
+        data: {
+            labels: d.months_labels,
+            datasets: [{
+                label: "Completed Donations (MWK)",
+                data: d.months_totals,
+                borderColor: primary,
+                backgroundColor: primary + "22",
+                borderWidth: 3,
+                pointBackgroundColor: accent,
+                pointBorderColor: "#ffffff",
+                pointRadius: 5,
+                fill: true,
+                tension: 0.35
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: "#F1F5F9" } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // 2. Payment Channel / Status Doughnut Chart
+    const hasChannelRevenue = d.method_totals.some(v => v > 0);
+    new Chart(document.getElementById("methodDoughnutChart"), {
+        type: "doughnut",
+        data: hasChannelRevenue ? {
+            labels: d.method_labels,
+            datasets: [{
+                data: d.method_totals,
+                backgroundColor: [primary, accent],
+                borderWidth: 0
+            }]
+        } : {
+            labels: ["Completed", "Pending", "Failed"],
+            datasets: [{
+                data: d.status_counts.some(v => v > 0) ? d.status_counts : [1, 0, 0],
+                backgroundColor: [primary, accent, "#EF4444"],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "66%",
+            plugins: {
+                legend: { position: "bottom", labels: { boxWidth: 12, padding: 14 } }
+            }
+        }
+    });
+
+    // 3. Contributions by Program Horizontal Bar Chart
+    new Chart(document.getElementById("programBarChart"), {
+        type: "bar",
+        data: {
+            labels: d.program_labels.length ? d.program_labels : ["No Programs Yet"],
+            datasets: [{
+                label: "MWK Raised",
+                data: d.program_totals.length ? d.program_totals : [0],
+                backgroundColor: primary,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true, grid: { color: "#F1F5F9" } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    // 4. Community Engagement Pipeline Bar Chart
+    new Chart(document.getElementById("engagementChart"), {
+        type: "bar",
+        data: {
+            labels: d.engagement_labels,
+            datasets: [{
+                label: "Total Records",
+                data: d.engagement_counts,
+                backgroundColor: [primary, accent, "#0284C7", "#10B981", "#8B5CF6", "#F97316"],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#F1F5F9" } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

@@ -2,6 +2,7 @@ import uuid
 from decimal import Decimal
 from django.db import models
 from django.utils.text import slugify
+from django_ckeditor_5.fields import CKEditor5Field
 from django.core.validators import FileExtensionValidator
 from cloudinary_storage.storage import VideoMediaCloudinaryStorage, RawMediaCloudinaryStorage
 
@@ -82,7 +83,7 @@ class Cause(models.Model):
     slug = models.SlugField(unique=True, blank=True)
     category = models.CharField(max_length=100, default="Community")
     summary = models.TextField(max_length=300)
-    description = models.TextField()
+    description = CKEditor5Field("Description", config_name="extends")
     image = models.ImageField(upload_to="causes/", blank=True, null=True)
     goal_amount = models.DecimalField(max_digits=10, decimal_places=2, default=10000.00)
     raised_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
@@ -201,7 +202,7 @@ class Vacancy(models.Model):
     location = models.CharField(max_length=150, default="Balaka, Malawi")
     job_type = models.CharField(max_length=50, choices=JOB_TYPE_CHOICES, default="Full-Time")
     summary = models.TextField(max_length=300, help_text="Short overview shown on the careers list")
-    description = models.TextField(help_text="Full duties, responsibilities, and qualifications")
+    description = CKEditor5Field("Description", config_name="extends")
     attachment = models.FileField(
         upload_to="vacancies/",
         storage=RawMediaCloudinaryStorage(),

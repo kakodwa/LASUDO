@@ -7,33 +7,70 @@
         <div class="col-lg-6">
             <div class="card card-modern p-4 p-md-5 text-center">
                 {% if donation.status == "completed" %}
-                    <div class="text-success mb-3"><i class="bi bi-check-circle-fill" style="font-size: 3.5rem;"></i></div>
-                    <h2 class="fw-bold mb-2">Thank You, {{ donation.donor_name }}!</h2>
-                    <p class="text-muted mb-4">Your donation of <strong>{{ donation.currency }} {{ donation.amount }}</strong> has been confirmed.</p>
-                {% elif donation.status == "pending" %}
-                    <div class="text-warning mb-3"><i class="bi bi-hourglass-split" style="font-size: 3.5rem;"></i></div>
-                    <h2 class="fw-bold mb-2">Awaiting Confirmation</h2>
+                    <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 72px; height: 72px;">
+                        <i class="bi bi-check-lg fs-1"></i>
+                    </div>
+                    <h2 class="fw-bold mb-2">Thank You for Your Donation!</h2>
                     <p class="text-muted mb-4">
-                        Please approve the payment prompt on <strong>{{ donation.phone_number }}</strong>, then click the button below to verify.
+                        Your contribution of <strong>{{ donation.currency }} {{ donation.amount }}</strong> has been confirmed.
                     </p>
-                    <a href="{% url 'donation_verify' donation.payment_reference %}" class="btn btn-primary-custom btn-lg rounded-pill px-4 mb-3">
-                        <i class="bi bi-arrow-clockwise me-1"></i> I Have Approved — Verify Payment
+                {% elif donation.status == "pending" %}
+                    <div class="spinner-border text-warning mx-auto mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+                    <h3 class="fw-bold mb-2">Awaiting Payment Confirmation</h3>
+                    <p class="text-muted mb-3">
+                        {% if donation.payment_method == "mobile_money" %}
+                            Check your phone (<strong>{{ donation.phone_number }}</strong>) for the Mobile Money PIN prompt. This page updates automatically once approved.
+                        {% else %}
+                            Confirming your payment with PayChangu...
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'donation_verify' donation.payment_reference %}" class="btn btn-outline-dark rounded-pill px-4 mb-3">
+                        <i class="bi bi-arrow-clockwise me-1"></i> I Have Entered My PIN — Check Now
                     </a>
                 {% else %}
-                    <div class="text-danger mb-3"><i class="bi bi-x-circle-fill" style="font-size: 3.5rem;"></i></div>
-                    <h2 class="fw-bold mb-2">Payment Not Completed</h2>
-                    <p class="text-muted mb-4">The transaction could not be completed. No funds were deducted.</p>
-                    <a href="{% url 'donate' %}" class="btn btn-primary-custom rounded-pill px-4 mb-3">Try Again</a>
+                    <div class="rounded-circle bg-danger bg-opacity-10 text-danger d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 72px; height: 72px;">
+                        <i class="bi bi-x-lg fs-1"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">Payment Not Completed</h3>
+                    <p class="text-muted mb-4">The transaction could not be completed or was cancelled.</p>
+                    <a href="{% url 'donate' %}" class="btn btn-accent rounded-pill px-4 mb-3">Try Again</a>
                 {% endif %}
 
-                <div class="bg-light rounded-3 p-3 small text-muted mt-2">
-                    Reference: <strong>{{ donation.payment_reference }}</strong>
-                </div>
-                <div class="mt-4">
-                    <a href="{% url 'home' %}" class="text-decoration-none text-primary-custom fw-semibold">Return to Home</a>
+                <div class="bg-light rounded-3 p-3 text-start small mt-2">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Reference:</span>
+                        <span class="fw-semibold">{{ donation.payment_reference }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Amount:</span>
+                        <span class="fw-semibold">{{ donation.currency }} {{ donation.amount }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Status:</span>
+                        <span class="fw-semibold text-capitalize">{{ donation.status }}</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+{% if donation.status == "pending" %}
+<script>
+    const pollInterval = setInterval(async () => {
+        try {
+            const res = await fetch("{% url 'donation_verify' donation.payment_reference %}?json=1");
+            if (res.ok) {
+                const data = await res.json();
+                if (data.status !== "pending") {
+                    clearInterval(pollInterval);
+                    window.location.reload();
+                }
+            }
+        } catch (err) {
+            console.error("Status poll failed:", err);
+        }
+    }, 4000);
+</script>
+{% endif %}
 {% endblock %}

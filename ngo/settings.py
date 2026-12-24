@@ -1,4 +1,3 @@
-
 """
 Django settings for ngo project.
 """
@@ -8,51 +7,44 @@ import os
 import dj_database_url
 from dotenv import load_dotenv
 
+load_dotenv()
+
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load the project's .env and override existing environment variables
-load_dotenv(BASE_DIR / ".env", override=True)
-
-# Environment configuration
-ENVIRONMENT = os.environ.get("ENVIRONMENT", "development").strip().lower()
-IS_PRODUCTION = ENVIRONMENT == "production"
-
-# Security
+# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
     "django-insecure-8g59*dl#d@a!v^v)ex#7-c8ndz*jx5q1r3*j@4xv#_50%n(_#q"
 )
 
-# DEBUG configuration
-DEBUG = os.environ.get(
-    "DEBUG", "False" if IS_PRODUCTION else "True"
-).strip().lower() in ("true", "1", "yes")
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = os.environ.get("DEBUG", "True").strip().lower() in ("true", "1", "yes")
 
-ALLOWED_HOSTS = os.environ.get(
-    "ALLOWED_HOSTS",
-    "lasudo.org,www.lasudo.org" if not DEBUG else "localhost,127.0.0.1"
-).split(",")
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "*").split(",")
 
-# PayChangu
+# PayChangu Credentials
 PAYCHANGU_PUBLIC_KEY = os.environ.get("PAYCHANGU_PUBLIC_KEY", "PUB-...")
 PAYCHANGU_SECRET_KEY = os.environ.get("PAYCHANGU_SECRET_KEY", "SEC-...")
 
-# Applications
+# Application definition
 INSTALLED_APPS = [
+    "index",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
-    "django.contrib.staticfiles",
+    "django.contrib.staticfiles",  # <-- Keep ABOVE cloudinary_storage so Django's collectstatic runs
     "cloudinary_storage",
+    "django_ckeditor_5",
     "cloudinary",
-    "index",
+    
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # <-- Serves static files on Render when DEBUG=False
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -66,7 +58,7 @@ ROOT_URLCONF = "ngo.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -81,62 +73,22 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "ngo.wsgi.application"
 
-
-# =====================================================
-# DATABASE CONFIGURATION
-# DEBUG=True  : Neon PostgreSQL (Development)
-# DEBUG=False : Namecheap MySQL (Production)
-# =====================================================
-
-if DEBUG:
-    # Development: Neon PostgreSQL
-    DATABASE_URL = os.environ.get("DATABASE_URL")
-
-    if not DATABASE_URL:
-        raise ValueError(
-            "DATABASE_URL must be configured when DEBUG=True."
-        )
-
-    DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-            ssl_require=True,
-        )
-    }
-
-else:
-    # Production: Namecheap MySQL
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.mysql",
-            "NAME": os.environ.get("DB_NAME"),
-            "USER": os.environ.get("DB_USER"),
-            "PASSWORD": os.environ.get("DB_PASSWORD"),
-            "HOST": os.environ.get("DB_HOST", "localhost"),
-            "PORT": os.environ.get("DB_PORT", "3306"),
-            "OPTIONS": {
-                "charset": "utf8mb4",
-            },
-        }
-    }
-
+# Neon PostgreSQL Database (falls back to SQLite locally if DATABASE_URL is not set)
+DATABASES = {
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=bool(os.environ.get("DATABASE_URL")),
+    )
+}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"
-    },
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
 # Internationalization
@@ -145,7 +97,7 @@ TIME_ZONE = "Africa/Blantyre"
 USE_I18N = True
 USE_TZ = True
 
-# Static files
+# Static files (CSS, JavaScript, Images)
 STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [
@@ -154,9 +106,10 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Legacy attribute kept for compatibility with django-cloudinary-storage 0.3.0 on Django 5.2
 STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
 
-# Cloudinary
+# Cloudinary Media Storage (Images, Videos, Documents)
 CLOUDINARY_STORAGE = {
     "CLOUD_NAME": os.environ.get("CLOUDINARY_CLOUD_NAME"),
     "API_KEY": os.environ.get("CLOUDINARY_API_KEY"),
@@ -176,11 +129,51 @@ STORAGES = {
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
+
+CKEDITOR_5_CONFIGS = {
+    "extends": {
+        "toolbar": [
+            "heading",
+            "|",
+            "bold",
+            "italic",
+            "underline",
+            "link",
+            "bulletedList",
+            "numberedList",
+            "|",
+            "imageUpload",
+            "insertImage",
+            "imageTextAlternative",
+            "toggleImageCaption",
+            "imageStyle:inline",
+            "imageStyle:block",
+            "imageStyle:side",
+            "|",
+            "alignment",
+            "blockQuote",
+            "insertTable",
+            "undo",
+            "redo",
+        ],
+        "image": {
+            "toolbar": [
+                "imageTextAlternative",
+                "toggleImageCaption",
+                "imageStyle:inline",
+                "imageStyle:block",
+                "imageStyle:side",
+            ],
+        },
+    },
+}
+
+# CKEditor 5 upload permissions
+CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"
+# Maximum image size: 5 MB
+CKEDITOR_5_MAX_FILE_SIZE = 5
+# Store CKEditor uploads in Cloudinary
+CKEDITOR_5_FILE_STORAGE = "index.storage.CKEditorCloudinaryStorage"
+CKEDITOR_5_IMAGE_CLEANUP = True
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-
-# Production security
-if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True

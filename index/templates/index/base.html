@@ -30,6 +30,42 @@
         .navbar { backdrop-filter: blur(10px); background: rgba(255,255,255,0.95); }
         .card-modern { border: 1px solid #E2E8F0; border-radius: 1rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .card-modern:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1); }
+        /* CKEditor rich content images */
+.img-rich-content figure {
+    max-width: 100%;
+    margin: 20px 0;
+}
+
+.img-rich-content img {
+    display: block;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Respect CKEditor image alignment */
+.img-rich-content figure.image-style-align-left {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.img-rich-content figure.image-style-align-center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.img-rich-content figure.image-style-align-right {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.img-rich-content figcaption {
+    font-size: 14px;
+    color: #777;
+}
     </style>
 </head>
 <body>
